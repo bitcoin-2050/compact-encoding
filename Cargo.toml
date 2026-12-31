@@ -1,0 +1,79 @@
+[package]
+name = "bitcoin2050-compact-encoding"
+version = "1.0.0"
+description = "Writes the numbers, amounts and scripts of Bitcoin in few bytes, and reads them back."
+authors = ["Mounir R'Quiba"]
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+homepage = "https://bitcoin2050.org"
+repository = "https://github.com/bitcoin-2050/compact-encoding"
+readme = "README.md"
+keywords = ["bitcoin", "encoding", "leb128", "varint", "compact"]
+categories = ["cryptography::cryptocurrencies", "encoding"]
+include = ["/src/**", "/README.md", "/CHANGELOG.md", "/LICENSE", "/NOTICE"]
+
+# docs.rs shows what `node-scripts` adds.
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+# Scripts as nodes keep them: an uncompressed key is computed again from its x coordinate.
+node-scripts = ["dep:secp256k1"]
+
+[dependencies]
+# Reads bytes without ever passing their end, and gives the largest amount.
+bitcoin2050-primitives = "1.0.0"
+
+# The point of the curve that has a given x coordinate, for `node-scripts` only.
+secp256k1 = { version = "0.33.1", optional = true }
+
+[dev-dependencies]
+# This crate with every feature, so that `cargo test` needs no option.
+bitcoin2050-compact-encoding = { path = ".", features = ["node-scripts"] }
+# The usual encoding of an output, for the comparison.
+bitcoin = "0.32"
+# Generated numbers, amounts and scripts.
+proptest = "1"
+# The other reader of LEB128, for the comparison.
+varint-rs = "2.2.1"
+
+[[bench]]
+name = "comparison"
+harness = false
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_must_use = "deny"
+unused_qualifications = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Errors are never swallowed, and external data never panics the process.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+let_underscore_must_use = "deny"
+indexing_slicing = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+min_ident_chars = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+nonminimal_bool = "warn"
+allow_attributes_without_reason = "warn"
+shadow_unrelated = "warn"
+# A new variant of an enum is handled where it is matched, never lost in a `_`.
+wildcard_enum_match_arm = "warn"
+
+[profile.bench]
+lto = "fat"
+codegen-units = 1
+
+# The fuzz targets are a workspace of their own: they build with nightly and sanitizers.
+[workspace]
+members = ["."]
+exclude = ["fuzz"]
