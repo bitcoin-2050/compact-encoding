@@ -1,5 +1,7 @@
 # bitcoin2050-compact-encoding
 
+[![tests](https://github.com/bitcoin-2050/compact-encoding/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/bitcoin-2050/compact-encoding/actions/workflows/tests.yml) [![crates.io](https://img.shields.io/crates/v/bitcoin2050-compact-encoding)](https://crates.io/crates/bitcoin2050-compact-encoding) [![docs.rs](https://img.shields.io/docsrs/bitcoin2050-compact-encoding)](https://docs.rs/bitcoin2050-compact-encoding) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/bitcoin-2050/compact-encoding/blob/main/LICENSE)
+
 ![bitcoin2050-compact-encoding writes the numbers 3, 127, 300 and 1,000,000 in 7 bytes in place of 32, and gives them back exactly.](https://bitcoin2050.org/pictures/compact-encoding/cover.svg)
 
 Numbers, amounts and scripts take more room than they need: eight bytes for a 3, for example. This crate writes them in few bytes, and gives them back exactly. Use it to store or send your own data: an index, a cache, a file format. It knows the amounts and the scripts of Bitcoin too.
